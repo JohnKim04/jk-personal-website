@@ -295,29 +295,32 @@ Each post should make a concrete point, use your own voice, and include a clear 
 
 ## Stage 7 — Create a hosted preview
 
-**Goal:** Review the real site on the web without making it the official public destination.
+**Detailed checklist:** [Stage 7: Hosted Preview](STAGE_7_HOSTED_PREVIEW.md)
+
+**Goal:** Confirm that Vercel can build and serve the site before final-domain setup.
 
 **Work:**
 
-- Push the project to GitHub.
-- Connect the repository to Vercel.
-- Create a preview deployment and inspect it on desktop and phone.
-- Resolve deployment-specific configuration issues, such as environment variables or image settings.
+- Connect the repository to Vercel and confirm `pnpm build` succeeds.
+- Open the deployed site, its main routes, and its 404 page; check a hard refresh and primary links.
+- Use Vercel logs only if a build or deployed route fails.
+- Keep `SITE_URL` unset until a stable final domain is selected.
 
-**Deliverable:** A private/shareable preview URL.
+**Deliverable:** A working Vercel deployment.
 
-**Checkpoint:** Approve the exact hosted version before connecting the final domain.
+**Checkpoint:** A preview is optional for future branch work; defer broad accessibility, device, and performance review.
 
 ## Stage 8 — Launch
+
+Detailed checklist: [Stage 8: Launch](STAGE_8_LAUNCH.md)
 
 **Goal:** Publish the finished site with a stable custom domain.
 
 **Work:**
 
-- Purchase or configure the domain if needed.
-- Connect DNS and configure the production domain in the hosting provider.
-- Verify HTTPS, redirects, metadata, contact flow, and analytics (if used).
-- Make the production deployment live.
+- Add the chosen domain in Vercel and configure the exact DNS record it provides.
+- Set the Production `SITE_URL` value to the final HTTPS origin and redeploy `main`.
+- Verify HTTPS, the main routes, `robots.txt`, `sitemap.xml`, and canonical metadata.
 
 **Deliverable:** A public website on its final URL.
 
